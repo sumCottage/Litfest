@@ -778,6 +778,12 @@ export default function Home() {
 
         {/* Section 2: Quidditch Stadium Backdrop + Tom Riddle Diary */}
         <section id="quidditch-events" className="quidditch-section">
+          {/* Dark Textured Cloud/Fume Bridge dissolving the Castle -> Quidditch seam */}
+          <div className="section-fume-bridge" aria-hidden="true">
+            <div className="fume-layer fume-layer-a" />
+            <div className="fume-layer fume-layer-b" />
+          </div>
+
           {/* Sticky Monochrome Quidditch Stadium */}
           <div className="quidditch-sticky-bg">
             <div className="quidditch-bg-img" />

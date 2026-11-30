@@ -425,7 +425,7 @@ body.snitch-cursor-active * {
   position: relative;
   width: 100%;
   height: 270vh;
-  background: #05070c;
+  background: #050404;
 }
 
 .castle-sticky-stage {
@@ -472,8 +472,14 @@ body.snitch-cursor-active * {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 160px;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 6, 10, 0.92) 100%);
+  height: 180px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(6, 12, 11, 0.58) 45%,
+    rgba(5, 6, 7, 0.92) 78%,
+    #050404 100%
+  );
   z-index: 5;
   pointer-events: none;
 }
@@ -719,6 +725,51 @@ body.snitch-cursor-active * {
   background-color: #050404;
 }
 
+/* Soft Smoky Dark Fumes feathering the Castle -> Quidditch seam */
+.section-fume-bridge {
+  position: absolute;
+  top: -85px;
+  left: -8%;
+  width: 116%;
+  height: 170px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.fume-layer {
+  position: absolute;
+  inset: 0;
+  filter: blur(22px);
+  will-change: transform;
+}
+
+.fume-layer-a {
+  background:
+    radial-gradient(24% 62% at 12% 52%, rgba(7, 15, 13, 0.95) 0%, rgba(5, 4, 4, 0.65) 58%, transparent 100%),
+    radial-gradient(28% 66% at 36% 48%, rgba(9, 18, 16, 0.92) 0%, rgba(5, 4, 4, 0.68) 60%, transparent 100%),
+    radial-gradient(26% 62% at 62% 52%, rgba(6, 13, 12, 0.95) 0%, rgba(5, 4, 4, 0.65) 58%, transparent 100%),
+    radial-gradient(24% 64% at 88% 48%, rgba(8, 16, 14, 0.92) 0%, rgba(5, 4, 4, 0.65) 58%, transparent 100%);
+  animation: fumeDriftA 18s ease-in-out infinite alternate;
+}
+
+.fume-layer-b {
+  background:
+    radial-gradient(22% 56% at 24% 50%, rgba(14, 26, 23, 0.5) 0%, rgba(5, 4, 4, 0.55) 55%, transparent 100%),
+    radial-gradient(24% 58% at 50% 50%, rgba(12, 22, 20, 0.55) 0%, rgba(5, 4, 4, 0.58) 55%, transparent 100%),
+    radial-gradient(22% 56% at 76% 50%, rgba(14, 26, 23, 0.5) 0%, rgba(5, 4, 4, 0.55) 55%, transparent 100%);
+  animation: fumeDriftB 24s ease-in-out infinite alternate;
+}
+
+@keyframes fumeDriftA {
+  0% { transform: translateX(-3%) translateY(0px) scale(1.02); }
+  100% { transform: translateX(3%) translateY(-6px) scale(1.05); }
+}
+
+@keyframes fumeDriftB {
+  0% { transform: translateX(3.5%) translateY(-4px) scale(1.04); }
+  100% { transform: translateX(-3.5%) translateY(4px) scale(1.01); }
+}
+
 /* Sticky container keeps the Quidditch stadium pinned behind the diary */
 .quidditch-sticky-bg {
   position: relative;
@@ -742,7 +793,7 @@ body.snitch-cursor-active * {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.35) 22%, rgba(0, 0, 0, 0.45) 75%, #000000 100%),
+    linear-gradient(180deg, #050404 0%, rgba(5, 4, 4, 0.35) 22%, rgba(0, 0, 0, 0.45) 75%, #000000 100%),
     radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
   pointer-events: none;
 }
